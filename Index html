@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Study More AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{padding:20px;background:#19263b}
+header h2{color:#79a4ff;margin:0;font-size:27px}
+header p{color:#aab8ce}
+#chat{height:calc(100dvh - 175px);overflow-y:auto;padding:16px}
+.msg{padding:14px;margin:12px 0;border-radius:18px;max-width:88%;line-height:1.5;white-space:pre-wrap}
+.ai{background:#24334a}
+.user{background:#477bff;margin-left:auto}
+footer{position:fixed;bottom:0;width:100%;padding:12px;background:#19263b;display:flex;gap:8px}
+input{flex:1;min-width:0;background:#101827;color:white;border:1px solid #43536d;border-radius:25px;padding:14px;font-size:16px}
+button{border:0;border-radius:24px;background:#477bff;color:white;padding:12px 17px;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<h2>✦ Study More</h2>
+<p>Your personal AI companion</p>
+<button onclick="newChat()">＋ New Chat</button>
+</header>
+
+<main id="chat">
+<div class="msg ai">Hello! 👋 Welcome to Study More.
+
+I'm your AI learning companion.
+
+What would you like to learn today?</div>
+</main>
+
+<footer>
+<input id="question" placeholder="Ask anything..." autocomplete="off">
+<button onclick="send()">➤</button>
+</footer>
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("question");
+
+function addMessage(text,type){
+ const el=document.createElement("div");
+ el.className="msg "+type;
+ el.textContent=text;
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function save(){
+ localStorage.setItem("sm_history",chat.innerHTML);
+}
+
+function send(){
+ const q=input.value.trim();
+ if(!q)return;
+ addMessage(q,"user");
+ input.value="";
+ addMessage(
+ "Thanks for your question! Your Study More interface is ready. The real AI service will be connected in the next development step.",
+ "ai"
+ );
+ save();
+}
+
+function newChat(){
+ chat.innerHTML="";
+ addMessage("Hello again! What shall we learn today?","ai");
+ save();
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")send();
+});
+
+const saved=localStorage.getItem("sm_history");
+if(saved)chat.innerHTML=saved;
+</script>
+</body>
+</html>
